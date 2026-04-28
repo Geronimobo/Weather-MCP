@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Weather Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero card">
+        <p class="eyebrow">MCP real + interfaz web</p>
+        <h1>Demo de clima con Model Context Protocol</h1>
+        <p class="lead">
+          Esta app web no llama la API del clima directamente. La interfaz web habla con un host en Express,
+          el host crea un <strong>cliente MCP</strong>, y ese cliente consulta un <strong>servidor MCP real</strong>
+          por <strong>Streamable HTTP</strong>.
+        </p>
+        <div class="flow">
+          <div>Interfaz web</div>
+          <span>→</span>
+          <div>Host web</div>
+          <span>→</span>
+          <div>Cliente MCP</div>
+          <span>→</span>
+          <div>Servidor MCP</div>
+          <span>→</span>
+          <div>Tool get_weather</div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="card">
+          <h2>Consultar clima</h2>
+          <form id="weather-form">
+            <label>
+              Ciudad
+              <input id="city" name="city" type="text" placeholder="Medellín" required />
+            </label>
+            <label>
+              País
+              <input id="country" name="country" type="text" placeholder="Colombia" />
+            </label>
+            <label>
+              Días de pronóstico
+              <select id="days" name="days">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+            <div class="buttons">
+              <button type="submit">Consultar usando MCP</button>
+              <button id="fill-demo" type="button" class="secondary">Cargar ejemplo</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Capacidades descubiertas por el cliente MCP</h2>
+          <p class="muted">
+            Este botón usa un cliente MCP real para listar las capacidades del servidor.
+          </p>
+          <button id="load-capabilities" class="secondary">Cargar capacidades MCP</button>
+          <div id="capabilities" class="stack"></div>
+        </section>
+      </section>
+
+      <section class="grid results-grid">
+        <section class="card">
+          <h2>Resultado estructurado</h2>
+          <pre id="json-output">Aquí aparecerá el resultado JSON devuelto por la tool.</pre>
+        </section>
+
+        <section class="card">
+          <h2>Respuesta legible</h2>
+          <pre id="text-output">Aquí aparecerá el texto generado por la tool get_weather.</pre>
+        </section>
+      </section>
+
+      <section class="card">
+        <h2>Qué explicar en el video</h2>
+        <ul>
+          <li>La web es la interfaz que usa el usuario.</li>
+          <li>El host web crea un cliente MCP.</li>
+          <li>El cliente se conecta al endpoint <code>/mcp</code>.</li>
+          <li>El servidor MCP expone una tool llamada <code>get_weather</code>.</li>
+          <li>La tool consulta Open-Meteo y devuelve un resultado estructurado y otro en texto.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
