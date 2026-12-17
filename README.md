@@ -1,67 +1,33 @@
-# MCP Weather Real Web
+# Weather MCP
 
-Proyecto de ejemplo para una **demo real de MCP** con interfaz web.
+A working Model Context Protocol demo with a web interface. An MCP server exposes a get_weather tool, and the web app never calls the weather API directly: it goes through an MCP client.
 
-## Qué hace
+## How it works
 
-- Levanta un **servidor MCP real** en `http://127.0.0.1:3000/mcp`
-- Expone una tool MCP llamada **`get_weather`**
-- Usa **Open-Meteo** para geocodificación y pronóstico
-- Sirve una **interfaz web** en `http://127.0.0.1:3000`
-- La web **no llama la API del clima directamente**: el host web crea un **cliente MCP** y usa ese cliente para consultar al servidor MCP
+Web interface -> web host -> MCP client -> MCP server -> get_weather tool -> Open-Meteo
 
-## Requisitos
+The MCP endpoint is served at http://127.0.0.1:3000/mcp and the web interface at http://127.0.0.1:3000
 
-- Node.js 20 o superior
-
-## Instalación
+## Running it
 
 ```bash
 npm install
-```
-
-## Ejecutar
-
-```bash
 npm start
 ```
 
-Luego abre en el navegador:
+Requires Node 20 or newer.
 
-```text
-http://127.0.0.1:3000
-```
-
-## Qué mostrar en el video
-
-1. Explica que la aplicación web es la interfaz que usa el usuario.
-2. Muestra que existe un endpoint MCP real en `/mcp`.
-3. Explica que el host web crea un cliente MCP.
-4. Muestra la tool `get_weather` cargando las capacidades MCP.
-5. Haz una consulta de clima y enseña el resultado.
-6. Explica el flujo:
-
-```text
-Interfaz web -> Host web -> Cliente MCP -> Servidor MCP -> Tool get_weather -> Open-Meteo
-```
-
-## Probar el endpoint MCP con Inspector (opcional)
-
-En otra terminal:
+## Inspecting the endpoint
 
 ```bash
 npx @modelcontextprotocol/inspector
 ```
 
-Dentro del Inspector, conéctate a:
+Then connect to http://127.0.0.1:3000/mcp
 
-```text
-http://127.0.0.1:3000/mcp
-```
+## Files
 
-## Archivos principales
-
-- `server.js`: backend Express, endpoint MCP, cliente MCP interno y lógica de clima
-- `public/index.html`: interfaz web
-- `public/app.js`: lógica de frontend
-- `public/styles.css`: estilos
+- server.js: Express backend, MCP endpoint, internal MCP client and weather logic
+- public/index.html: web interface
+- public/app.js: frontend logic
+- public/styles.css: styles
